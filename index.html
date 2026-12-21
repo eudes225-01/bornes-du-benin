@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bornes du Bénin, le quiz des 77 communes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--fond:#eef1ea;--carte:#fff;--texte:#17241d;--vert:#0b6b47;--sur:#fff;--jaune:#f5c518;--rouge:#c9302c}
+@media(prefers-color-scheme:dark){:root{--fond:#101b16;--carte:#1a2922;--texte:#e8efe9;--vert:#5fd0a0;--sur:#0c1a13;--rouge:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:500 17px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 60px}
+h1{font-size:clamp(2rem,8vw,3.2rem);font-weight:800;line-height:1;margin:16px 0}
+.borne{background:var(--carte);border:3px solid var(--texte);border-top:18px solid var(--jaune);border-radius:40px 40px 8px 8px;padding:24px 18px}
+button{font:inherit;color:var(--texte);background:var(--carte);border:2px solid var(--vert);border-radius:8px;padding:12px;width:100%;margin-top:10px;text-align:left;cursor:pointer}
+button:focus-visible{outline:3px solid var(--jaune)}
+button.ok{background:var(--vert);color:var(--sur)}
+button.ko{border-color:var(--rouge);color:var(--rouge);text-decoration:line-through}
+button:disabled{cursor:default}
+.suite{background:var(--vert);color:var(--sur);text-align:center}
+h2{font-size:1.25rem;margin:24px 0 4px}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--vert);padding:8px 4px;vertical-align:top}
+
+body{background:radial-gradient(circle at 10% 0,#0b6b4740,transparent 45%),radial-gradient(circle at 100% 30%,#f5c51838,transparent 40%),var(--fond);min-height:100vh}
+body::before{content:"";display:block;height:8px;background:linear-gradient(90deg,#008751 34%,#fcd116 34% 67%,#e8112d 67%)}
+h1{text-align:center}
+.borne{box-shadow:0 8px 0 var(--texte),0 24px 40px #0003;counter-reset:o}
+button{border-radius:14px;font-weight:800;box-shadow:0 4px 0 var(--vert);transition:transform .12s,box-shadow .12s}
+button:hover:enabled{transform:translateY(-2px);box-shadow:0 6px 0 var(--vert)}
+button:active:enabled{transform:translateY(4px);box-shadow:none}
+.option::before{counter-increment:o;content:counter(o,upper-alpha);display:inline-block;width:1.8em;line-height:1.8em;margin-right:10px;border-radius:50%;background:#f5c518;color:#17241d;text-align:center}
+.suite{background:#0b6b47;color:#fff;border-color:#0b6b47;box-shadow:0 4px 0 #063d29;font-size:1.15rem;padding:15px}
+.tuiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tuile{margin:0;text-align:center;border:0;color:#fff;padding:18px 10px;box-shadow:0 5px 0 #0006}
+.tuile:hover:enabled{box-shadow:0 7px 0 #0006}
+.tuile b{display:block;font-size:2.2rem}.tuile small{display:block;font-weight:500}
+.t0{background:#0b6b47}.t1{background:#b4232a}.t2{background:#1f4e8c}
+.quitter,.retour{display:block;width:auto;margin:22px auto 0;padding:8px 22px;border-radius:99px;font-size:.95rem;text-align:center}
+.quitter{border-color:var(--rouge);color:var(--rouge);box-shadow:none}
+.quitter:hover:enabled{background:#b4232a;color:#fff;box-shadow:none}
+.barre{height:10px;border-radius:9px;background:#8884;margin-bottom:14px;overflow:hidden}
+.barre i{display:block;height:100%;background:#f5c518}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.tuile svg{width:76px;height:76px}.marque{text-align:center}.marque svg{width:110px;height:110px}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="or" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff3b0"/><stop offset=".45" stop-color="#f2bc1b"/><stop offset="1" stop-color="#8a5a00"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#aab4bd"/><stop offset="1" stop-color="#4d5862"/></linearGradient>
+<linearGradient id="pierre" x1="0" x2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#e3e0d6"/><stop offset="1" stop-color="#a9a598"/></linearGradient>
+</defs></svg>
+<main><div id="app"></div></main>
+<script>
+const D={
+Alibori:["Kandi","Banikoara,Gogounou,Kandi,Karimama,Malanville,Ségbana","Atacora,Borgou"],
+Atacora:["Natitingou","Boukoumbé,Cobly,Kérou,Kouandé,Matéri,Natitingou,Péhunco,Tanguiéta,Toucountouna","Alibori,Borgou,Donga"],
+Atlantique:["Allada","Abomey-Calavi,Allada,Kpomassè,Ouidah,Sô-Ava,Toffo,Tori-Bossito,Zè","Zou,Couffo,Mono,Littoral,Ouémé"],
+Borgou:["Parakou","Bembèrèkè,Kalalé,N’Dali,Nikki,Parakou,Pèrèrè,Sinendé,Tchaourou","Alibori,Atacora,Donga,Collines"],
+Collines:["Dassa-Zoumè","Bantè,Dassa-Zoumè,Glazoué,Ouèssè,Savalou,Savè","Borgou,Donga,Zou,Plateau"],
+Couffo:["Aplahoué","Aplahoué,Djakotomey,Dogbo,Klouékanmè,Lalo,Toviklin","Zou,Atlantique,Mono"],
+Donga:["Djougou","Bassila,Copargo,Djougou,Ouaké","Atacora,Borgou,Collines"],
+Littoral:["Cotonou","Cotonou","Atlantique,Ouémé"],
+Mono:["Lokossa","Athiémé,Bopa,Comè,Grand-Popo,Houéyogbé,Lokossa","Couffo,Atlantique"],
+"Ouémé":["Porto-Novo","Adjarra,Adjohoun,Aguégués,Akpro-Missérété,Avrankou,Bonou,Dangbo,Porto-Novo,Sèmè-Kpodji","Plateau,Zou,Atlantique,Littoral"],
+Plateau:["Pobè","Adja-Ouèrè,Ifangni,Kétou,Pobè,Sakété","Collines,Zou,Ouémé"],
+Zou:["Abomey","Abomey,Agbangnizoun,Bohicon,Covè,Djidja,Ouinhi,Za-Kpota,Zagnanado,Zogbodomey","Collines,Plateau,Ouémé,Atlantique,Couffo"]};
+const noms=Object.keys(D),communes=noms.flatMap(d=>D[d][1].split(",").map(c=>[c,d]));
+const routes=[
+"Porto-Novo,Sèmè-Kpodji,Cotonou,Abomey-Calavi,Allada,Toffo,Zogbodomey,Bohicon,Dassa-Zoumè,Glazoué,Savè,Tchaourou,Parakou",
+"Parakou,N’Dali,Bembèrèkè,Gogounou,Kandi,Malanville",
+"Cotonou,Abomey-Calavi,Ouidah,Kpomassè,Comè,Houéyogbé,Lokossa",
+"Bohicon,Dassa-Zoumè,Savalou,Bantè,Bassila,Djougou"].map(r=>r.split(","));
+const svg=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="60" rx="20" ry="3" fill="#0005"/>${c}</svg>`;
+const LOGOS=[
+svg('<path d="M17 12H6c0 13 7 18 15 18M47 12h11c0 13-7 18-15 18" fill="none" stroke="url(#or)" stroke-width="5"/><path d="M16 6h32v16c0 12-7 19-16 19S16 34 16 22Z" fill="url(#or)"/><path d="M28 40h8v10h-8z" fill="url(#or)"/><path d="M19 49h26l3 10H16Z" fill="#5a3418"/><path d="M26 53h12v3H26z" fill="url(#or)"/><path d="M21 9v13q0 9 6 14" fill="none" stroke="#fff9" stroke-width="3"/><path d="m32 13 2.5 6h6l-5 4 2 6-5.5-4-5.500 4 2-6-5-4h6Z" fill="#fff8d0"/>'),
+svg('<circle cx="32" cy="32" r="28" fill="url(#or)"/><circle cx="32" cy="32" r="22" fill="url(#pierre)" stroke="#6b4a08" stroke-width="2"/><path d="M32 12v5M32 47v5M12 32h5M47 32h5" stroke="#333" stroke-width="2.500"/><path d="M44 18 37 37 27 27Z" fill="#d61f2c"/><path d="M20 46 27 27l10 10Z" fill="#35414c"/><circle cx="32" cy="32" r="3.500" fill="url(#metal)"/><path d="M15 24q5-10 16-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+svg('<path d="M4 14q15-7 28 3 13-10 28-3v40q-15-6-28 3-13-9-28-3Z" fill="#7a1f16"/><path d="M8 11q14-5 24 5v38q-10-8-24-4Z" fill="url(#pierre)"/><path d="M56 11q-14-5-24 5v38q10-8 24-4Z" fill="url(#pierre)"/><path d="M13 20q8-2 14 3M13 28q8-2 14 3M13 36q8-2 14 3M51 20q-8-2-14 3M51 28q-8-2-14 3M51 36q-8-2-14 3" fill="none" stroke="#6b6f73" stroke-width="2"/><path d="M42 10h7v22l-3.500-4-3.500 4Z" fill="#0b6b47"/>')];
+const BORNE=svg('<path d="M14 58V26a18 20 0 0 1 36 0v32Z" fill="url(#pierre)" stroke="#6d695e"/><path d="M14 27v-1a18 20 0 0 1 36 0v1Z" fill="url(#or)"/><path d="M19 34h8v14h-8z" fill="#008751"/><path d="M27 34h18v7H27z" fill="#fcd116"/><path d="M27 41h18v7H27z" fill="#e8112d"/><path d="M9 56h46v4H9z" fill="#55605a"/>');
+const app=document.getElementById("app");
+const mel=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const choix=(bon,liste)=>mel([bon,...mel(liste.filter(x=>x!==bon)).slice(0,3)]);
+function el(tag,texte,parent,classe){const e=document.createElement(tag);e.textContent=texte;if(classe)e.className=classe;parent.append(e);return e}
+function ecran(titre){app.innerHTML="";el("h1",titre,app);return el("div","",app,"borne")}
+function menu(){
+const b=ecran("Bornes du Bénin");
+const m=el("div","",app,"marque");m.innerHTML=BORNE;app.prepend(m);
+el("p","Connaissez-vous vraiment votre pays ? Voyagez de borne en borne à travers ses 12 départements et ses 77 communes.",b);
+el("h2","Comment jouer",b);
+const u=el("ul","",b);
+["Une partie compte 20 questions tirées au hasard : QCM, intrus, voisins, itinéraires et énigmes.",
+"Les questions changent d’une partie à l’autre.",
+"Chaque bonne réponse vaut 1 point. Vous recevez une note sur 20 et la correction de vos erreurs."].forEach(t=>el("li",t,u));
+el("button","Commencer une partie",b,"suite").onclick=partie;
+el("h2","S’entraîner",b);
+const g=el("div","",b,"tuiles");
+[[0,"Grand défi","Les 77 communes",()=>quiz(mel(communes).map(qDep))],
+[1,"Traversée","De voisin en voisin",traversee],
+[2,"Fiches","Réviser avant de jouer",fiches]].forEach(([i,t,d,f],n)=>{const c=el("button","",g,"tuile t"+n);el("b","",c).innerHTML=LOGOS[i];el("span",t,c);el("small",d,c);c.onclick=f})}
+const enigmes=[
+["Ouidah","La Porte du Non-Retour se dresse sur ma plage."],
+["Abomey","Les palais des rois du Danxomè sont chez moi."],
+["Sô-Ava","Le village lacustre de Ganvié fait partie de mon territoire."],
+["Porto-Novo","Je suis la capitale officielle du pays."],
+["Cotonou","J’abrite le grand marché Dantokpa et le port autonome."],
+["Malanville","Je borde le fleuve Niger, à la porte du pays voisin du même nom."],
+["Tanguiéta","On passe par moi pour visiter le parc de la Pendjari."],
+["Boukoumbé","Je suis réputée pour les tatas, les maisons-forteresses des Otammari."],
+["Nikki","La fête de la Gaani rassemble les cavaliers dans ma cour royale."],
+["Dassa-Zoumè","Mes collines et la grotte mariale d’Arigbo attirent les pèlerins."],
+["Allada","Mon ancien royaume est lié aux ancêtres de Toussaint Louverture."],
+["Kétou","Ancien royaume yoruba, je suis connue pour sa porte historique."],
+["Grand-Popo","Ville côtière proche de l’embouchure du Mono, mes plages sont célèbres."],
+["Parakou","Je suis la grande métropole du nord, chef-lieu du Borgou."],
+["Lokossa","Chef-lieu du Mono, j’accueille un institut universitaire (INSTI)."],
+["Bohicon","Grand carrefour commercial, je suis la voisine immédiate d’Abomey."]];
+const toutes=communes.map(c=>c[0]);
+const qEnig=([r,t])=>({q:`Énigme : « ${t} » Qui suis-je ?`,r,o:choix(r,toutes)});
+const qEnigDep=d=>({q:`Énigme : je compte ${D[d][1].split(",").length} commune(s) et mes voisins sont : ${D[d][2].replaceAll(",",", ")}. Quel département suis-je ?`,r:d,o:choix(d,noms)});
+const qInv=([c,d])=>({q:`Laquelle de ces communes se trouve dans le département : ${d} ?`,r:c,o:choix(c,communes.filter(x=>x[1]!==d).map(x=>x[0]))});
+function qVois(d){const v=D[d][2].split(","),r=mel(v)[0];return{q:`Quel département est voisin de celui-ci : ${d} ?`,r,o:choix(r,noms.filter(n=>n!==d&&!v.includes(n))),info:`Voisins : ${v.join(", ")}.`}}
+function qNb(d){const n=D[d][1].split(",").length;return{q:`Combien de communes compte le département : ${d} ?`,r:String(n),o:choix(String(n),["1","4","5","6","8","9"])}}
+function partie(){
+let vues=[];try{vues=JSON.parse(localStorage.getItem("vues"))||[]}catch(e){}
+const cle=x=>x.q+x.r,tire=(pool,n)=>mel(pool).sort((a,b)=>vues.indexOf(cle(a))-vues.indexOf(cle(b))).slice(0,n);
+const nonLit=noms.filter(d=>d!=="Littoral");
+const qs=mel([...tire(communes.map(qDep),4),...tire(noms.map(qChef),2),...tire(communes.filter(c=>c[1]!=="Littoral").map(qInv),3),
+...tire(nonLit.map(qIntrus),2),...tire(noms.map(qVois),2),...tire(routes.flatMap(qRoute),2),...tire(nonLit.map(qNb),1),
+...tire([...enigmes.map(qEnig),...nonLit.map(qEnigDep)],4)]);
+const k=qs.map(cle);
+try{localStorage.setItem("vues",JSON.stringify([...vues.filter(v=>!k.includes(v)),...k].slice(-200)))}catch(e){}
+quiz(qs)}
+const qDep=([c,d])=>({q:`Dans quel département se trouve ${c} ?`,r:d,o:choix(d,noms)});
+const qChef=d=>({q:`Quel est le chef-lieu du département : ${d} ?`,r:D[d][0],o:choix(D[d][0],communes.map(c=>c[0]).filter(c=>D[d][1].split(",").includes(c)||Math.random()<.2))});
+function qIntrus(d){
+const dedans=mel(D[d][1].split(",")).slice(0,3),x=mel(communes.filter(c=>c[1]!==d))[0];
+return{q:`Quelle commune n’appartient pas au département : ${d} ?`,r:x[0],o:mel([...dedans,x[0]]),info:`${x[0]} est dans le département : ${x[1]}.`}}
+function qRoute(r){
+return r.slice(0,-1).map((c,i)=>({q:`Trajet ${r[0]} → ${r.at(-1)}. Vous êtes à ${c}. Quelle est la prochaine étape ?`,r:r[i+1],o:choix(r[i+1],communes.map(x=>x[0]).filter(x=>!r.includes(x))),info:`Itinéraire : ${r.join(", ")}.`}))}
+function quiz(qs,i=0,score=0,erreurs=[]){
+if(i===qs.length){const note=Math.round(score/qs.length*200)/10,b=ecran(`${String(note).replace(".",",")} / 20`);
+el("p",`${score} bonnes réponses sur ${qs.length}. `+(note>=16?"Excellent, vous maîtrisez la carte.":note>=10?"Bien, encore un effort.":"Consultez les fiches puis rejouez."),b);
+if(erreurs.length){el("h2","Correction",b);erreurs.forEach(x=>el("p",`${x.q} Réponse : ${x.r}.`,b))}
+el("button","Nouvelle partie",b,"suite").onclick=partie;el("button","Retour à l’accueil",b,"retour").onclick=menu;return}
+const x=qs[i],b=ecran(`Question ${i+1} sur ${qs.length}`);el("i","",el("div","",b,"barre")).style.width=(i+1)/qs.length*100+"%";el("p",x.q,b);
+const bs=x.o.map(o=>{const bt=el("button",o,b,"option");bt.onclick=()=>{
+const bon=o===x.r;if(!bon)bt.classList.add("ko");
+bs.forEach(z=>{z.disabled=true;if(z.textContent===x.r)z.classList.add("ok")});
+el("p",(bon?"Bonne réponse. ":`La bonne réponse : ${x.r}. `)+(x.info||""),b);
+el("button","Continuer",b,"suite").onclick=()=>quiz(qs,i+1,score+bon,bon?erreurs:[...erreurs,x])};return bt});
+el("button","Quitter la partie",b,"quitter").onclick=menu}
+function distance(a,z){let file=[[a,0]],vu=new Set([a]);for(const[d,n]of file){if(d===z)return n;D[d][2].split(",").forEach(v=>{if(!vu.has(v)){vu.add(v);file.push([v,n+1])}})}}
+function traversee(){
+let a,z;do{[a,z]=mel(noms)}while(distance(a,z)<3);
+const chemin=[a],min=distance(a,z);
+(function tour(){
+const ici=chemin.at(-1),b=ecran(`${a} → ${z}`);
+el("p",`Allez jusqu’à destination en traversant uniquement des départements voisins. Parcours : ${chemin.join(", ")}.`,b);
+if(ici===z){const n=chemin.length-1;el("p",n===min?`Arrivé en ${n} étapes, le plus court possible.`:`Arrivé en ${n} étapes. On pouvait le faire en ${min}.`,b);el("button","Nouvelle traversée",b,"suite").onclick=traversee}
+else{const vois=D[ici][2].split(",");
+mel([...vois,...mel(noms.filter(d=>d!==ici&&!vois.includes(d))).slice(0,2)]).forEach(d=>{const bt=el("button",d,b);bt.onclick=()=>{
+if(vois.includes(d)){chemin.push(d);tour()}else{bt.classList.add("ko");bt.disabled=true}}})}
+el("button","Retour à l’accueil",b,"retour").onclick=menu})()}
+function fiches(){
+const b=ecran("Fiches"),t=el("table","",b);
+noms.forEach(d=>{const l=el("tr","",t);el("td",`${d} (${D[d][0]})`,l);el("td",D[d][1].replaceAll(",",", "),l)});
+el("button","Retour à l’accueil",b,"suite").onclick=menu}
+menu();
+</script>
+</body>
+</html>
